@@ -1,16 +1,11 @@
 ---
-title: My cool website
+title: Best of Switch Indies
 layout: default.ejs
 ---
 
-# Hello, world
+# Best of Switch Indies
 
-Welcome to my website.
+Welcome to my personal list of the best indie games on Nintendo Switch, with new titles and lowest sale prices added weekly.
 
-A random number is <%- Math.random() %>
-
-This project was built with **[Elf](https://github.com/stowball/elf)**, a simple & magical **[Eleventy](https://www.11ty.dev/)** starter project.
-
-![Elf logo](/images/logo.svg)
-
-Created by [Matt Stow](https://twitter.com/stowball).
+* [This week’s new releases and new sales (2020/12/18)](/2020/12/18/)
+* [Complete list of best games](/complete-list-of-best-games/)

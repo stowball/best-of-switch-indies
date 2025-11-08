@@ -1,0 +1,65 @@
+---
+title: 2020/12/18
+layout: default.ejs
+---
+
+<h1>2020/12/18</h1>
+
+<ul>
+  <li><a href="#new-releases">New Releases</a></li>
+  <li><a href="#lowest-priced-games-on-sale">Lowest Priced Games On Sale</a></li>
+  <li><a href="#equal-lowest-priced-games-on-sale">Equal Lowest Priced Games On Sale</a></li>
+  <li><a href="#existing-equal-lowest-priced-games-on-sale">Existing Equal Lowest Priced Games On Sale</a></li>
+</ul>
+
+<h2 id="new-releases">New Releases</h2>
+
+<ul>
+  <% newReleases.forEach(game => { %>
+    <li class="game">
+      <div class="image-wrapper">
+        <img
+          alt=""
+          height="100"
+          width="100"
+          v-bind:src="game.image_url_sq_s || game.image_url"
+        />
+        <span
+          class="demo"
+          v-if="game.demo_availability"
+        >
+          Demo
+        </span>
+      </div>
+      <div>
+        <a
+          v-bind:href="game.pageUrl"
+        ><%- game.title %></a><br />
+        <template
+          v-if="game.price_data.discount_price"
+        >
+          <strong><%- game.price_data.discount_price.amount %></strong>
+          (Usually <%- game.price_data.regular_price.amount %>,
+          ends <%- game.price_data.discount_price.end_date %>)<br />
+          <strong><%- game.price_data.discount_price.percentageOff %>% off</strong>
+          <template v-if="!newRelease && game.lowestPrice > game.price_data.discount_price.raw_value">
+            (Previously $<%- game.lowestPrice.toFixed(2) %>)
+          </template>
+        </template>
+        <template
+          v-else-if="game.price_data.regular_price"
+        >
+          <strong><%- game.price_data.regular_price.amount %></strong>
+        </template>
+        <template v-else>
+          <em>TBC</em>
+        </template>
+      </div>
+    </li>
+  <% }) %>
+</ul>
+
+
+<h2 id="lowest-priced-games-on-sale">Lowest Priced Games On Sale</h2>
+<h2 id="equal-lowest-priced-games-on-sale">Equal Lowest Priced Games On Sale</h2>
+<h2 id="existing-equal-lowest-priced-games-on-sale">Existing Equal Lowest Priced Games On Sale</h2>
